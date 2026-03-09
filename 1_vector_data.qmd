@@ -4,7 +4,10 @@ cache: false
 ---
 ## `sf` package <img src='img/logo_sf.gif' align='right' width='120' />
 
-Package maintained by @R-sf. 
+
+Maintained by @R-sf, `sf` is the main package used in R to manipulate data with geographical attributes. It allows to encode spatial vector data in computers and make the link between geometries and their properties.
+
+sf stands for *Simple Features* : **feature geometry** refers to the spatial properties (location or extent) of a feature, and can be described by a point, a point set, a linestring, a set of linestrings, a polygon, a set of polygons, or a combination of these. The **simple** adjective refers to the property that linestrings and polygons are built from points connected by straight line segments.
 
 
 ![© Allison Horst, 2018](img/sf_nice.jpg)
@@ -50,7 +53,7 @@ From [How simple features in R are organized](https://r-spatial.github.io/sf/art
 The three classes used to represent simple features are:
 
 * `sf`, the table (`data.frame`) with feature attributes and feature geometries, which contains
-* `sfc`, the list-column with the geometries for each feature (record), which is composed of
+* `sfc`, the list-column with the geometries for each feature (record), which is composed of a **crs** (coordinates reference system), and
 * `sfg`, the feature geometry of an individual simple feature.
 
 ![](img/sf.png)
@@ -59,7 +62,17 @@ We see:
 * in green a simple feature: a single record, or `data.frame` row, consisting of attributes and geometry
 * in blue a single simple feature geometry (an object of class `sfg`)
 * in red a simple feature list-column (an object of class `sfc`, which is a column in the `data.frame`)
-that although geometries are native R objects, they are printed as well-known text
+that although geometries are native R objects, they are printed as well-known text.
+
+:::{.callout-note}
+#### Well-known text
+
+There are two serialisation standards for writing geometry of an object : well-known-text (WKT) and well-known-binary (WKB). When written as well-known text, the localisation of an object is defined by the coordinates of its points, in a counterclockwise direction.
+
+![Source : Well-known text representation of geometry, @wkt_wiki](img/wkt.png)
+
+:::
+
 
 ## Import and export
 
@@ -68,7 +81,7 @@ The `st_read()` and `st_write()` functions can be used to import and export a wi
 ### Import
 
 The `st_read()` function imports geographic layers in `sf` format.  
-The following lines import the layer of municipalities in the Lot department provided in the geopackage file **lot.gpkg**.
+The following lines import the layer of municipalities (*communes*) of the Lot department provided in the geopackage file **lot.gpkg**.
 
 ```{r import}
 library(sf)
@@ -89,7 +102,7 @@ st_layers("data/lot.gpkg")
 
 ## Export
 
-The following lines export the **com** object to the **communes** layer of the **com.gpkg** geopackage in the **data** folder.   
+The following lines export the **mun** object to the **communes** layer of the **com.gpkg** geopackage in the **data** folder.   
 
 ```{r export}
 #| eval: true
@@ -113,7 +126,7 @@ file.remove("data/com.gpkg")
 
 
 ::: {.callout-tip icon=true appearance=default title="Exercice"}
-Import municipalities.
+Import restaurants layer in an object called **resto**.
 :::
 
 
@@ -125,7 +138,6 @@ Import municipalities.
 
 The `sf` objects **are** `data.frame`. We can use the `head()` or `summary()` functions.
 ```{r explorxx}
-library(sf)
 mun <- st_read("data/lot.gpkg", layer = "communes", quiet = TRUE)
 head(mun, n = 3)
 ```
@@ -135,7 +147,7 @@ head(mun, n = 3)
 
 ### Plot 
 
-Data overview with `plot()` :
+Data overview with `plot()`. This function will display geometries for each column of the `sf` object with colors associated, according to the column type.
 ```{r affichage_complet}
 plot(mun)
 ```
@@ -159,12 +171,23 @@ mf_map(mun, col = "ivory4", border = "ivory")
 ```
 
 
+You can remove the geometry column of an sf object. The object becomes then a data frame.
+
+```{r remove_geom}
+mun_df <- st_set_geometry(mun, NULL)
+mun_df <- st_drop_geometry(mun) # same
+head(mun_df)
+```
+
+
 ::: {.callout-tip icon=true appearance=default title="Exercice"}
 1. Plot municpalities with `sf`. The filling color must be blue and borders must be thick.
 2. Plot municipalities with `mapsf`. The filling color must be lightgreen and borders must be white and thin.
 3. Add the restaurants to the municpalities map. 
 4. How many municipalities are there?
 5. Which commune has the largest population?
+
+Hint: Write ?mf_map() to check different arguments of the function
 :::
 
 
@@ -172,11 +195,15 @@ mf_map(mun, col = "ivory4", border = "ivory")
 
 ## Coordinate Reference Systems (CRS)
 
+The coordinate reference system allows to give specific coordinates for each place of the earth. For mapping object at planet scale, we use WGS 84 (World Geodetic System 1984), that describes the objects with X/Y coordinates according to their angle from the center of the earth. For example, the top of the Kilimandjaro is located on coordinates -3.067 (latitude), 37.355 (longitude), based respectively on the equator and the Greenwich meridian.
+
+When we display a sphere to a flat surface, it inevitably includes deformations. Some projections priorize the shapes over the distances, and vice versa. That is why we use local ellipsoids, in order to obtain precise coordinates for a small region. The coordiantes are then expressed in distance to a reference point, still in two directions (north/south and east/west). For the case study of France, we use the Lambert 93 coordinate reference system (EPSG:2154).
+
+
 ### Inspect the CRS of an `sf` object
 The `st_crs()` function lets you inspect the CRS used by an `sf` object.
 
 ```{r proj1}
-library(sf) 
 st_crs(x = mun)
 ```
 

@@ -23,7 +23,7 @@ You can send your comments and suggestions by [posting an *issue*](https://githu
 This document is an extract and a translation of [Cartographie avec R](https://rcarto.github.io/cartographie_avec_r/) [-@cartowithr] and [Géomatique avec R](https://rcarto.github.io/geomatique_avec_r/) [-@geowithr]. It is the basis for a one-day course on geomatics and cartography with R.   
 
 
-**See aslo**
+**See also**
 
 ::: {layout="[[1,1,1,1,1], [1,1,1]]"}
 

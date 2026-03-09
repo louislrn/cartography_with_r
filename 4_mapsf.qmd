@@ -101,7 +101,7 @@ mf_title(txt = "Le Lot (46)")
 
 ### Proportional Symbols
 
-`mf_map(x, var, type = "prop")` displays symbols with areas proportional to a quantitative variable (stocks). The `inches` argument is used to customize the symbols sizes.
+`mf_map(x, var, type = "prop")` displays symbols with areas proportional to a **quantitative variable (stocks)**. The `inches` argument is used to customize the symbols sizes.
 
 ```{r proportional_symbols}
 # plot municipalities 
@@ -120,7 +120,7 @@ mf_title("Population Distribution")
 
 ### Choropleth Map
 
-In choropleth maps, areas are shaded according to the variation of a quantitative variable. They are used to represent ratios or indices.
+In choropleth maps, areas are shaded according to the variation of a **quantitative variable (ratio)**. They are used to represent ratios or indices.
 `mf_map(x, var, type = "choro")` displays choropleth maps . Arguments `nbreaks`, and `breaks` allow to customize the variable classification. 
 
 
@@ -154,10 +154,10 @@ mf_map(x = mun, var = "pop_density", type = "choro",
        breaks = "quantile", nbreaks = 4, 
        pal = "Peach")
 mf_title("Named palette")
-ma_palette <- c("#F3CAD2", "#E08BB1", "#AF4F91", "#6D1C68")
+my_pal <- c("#F3CAD2", "#E08BB1", "#AF4F91", "#6D1C68")
 mf_map(x = mun, var = "pop_density", type = "choro",
        breaks = "quantile", nbreaks = 4, 
-       pal = ma_palette)
+       pal = my_pal)
 mf_title("Vector of colors")
 ```
 
@@ -182,11 +182,17 @@ This distribution is very skewed to the left.
 `mf_get_breaks()` can be used to classify continuous variables.
 Many classification methods are available ( "fixed", "sd", "equal", "pretty", "quantile", "kmeans", "hclust", "bclust", "fisher", "jenks", "dpih", "q6", "Q6", geom", "arith", "em", "msd" or "ckmeans").
 
-Here, using the ‘geom’ method is quite appropriate.
+Here, using the ‘geom’ method is quite appropriate. It builds classes following a geometric progession: amplitudes get progressively wider, so that exceptional high values are highlighted on the map
+
+```{r}
+bks <- mf_get_breaks(x = mun$pop_density, nbreaks = 5, breaks = "geom")
+hist(mun$pop_density,breaks = 50, main = "Geometric progression")
+abline(v = bks, col = "red")
+```
+
 
 ```{r discr3}
 #| fig-height: 6
-(bks <- mf_get_breaks(x = mun$pop_density, nbreaks = 5, breaks = "geom"))
 mf_map(
   x = mun, var = "pop_density", type = "choro",
   breaks = bks, pal = "Blues",
@@ -202,7 +208,7 @@ mf_title("Population Distribution (2018)")
 
 ### Typology Map
 
-`mf_map(x, var, type = "typo")` displays a typology map of a qualitative variable. `val_order` is used to set the modalities order in the legend.
+`mf_map(x, var, type = "typo")` displays a typology map of a **qualitative variable**. `val_order` is used to set the modalities order in the legend.
 
 
 ```{r typo_simple}
@@ -374,14 +380,14 @@ mf_map(cahors_neighbors)
 mf_label(
   x = cahors_neighbors,
   var = "NOM_COM",
-  col= "black",
+  col = "black",
   halo = TRUE,
   overlap = FALSE, 
   lines = FALSE
 )
 
 mf_annotation(
-  x =c(582000, 6369000), 
+  x = c(582000, 6369000), 
   txt = "This place is\nvery specific", 
   halo = TRUE, 
   cex = 1.5
@@ -495,8 +501,8 @@ logo <- readPNG("img/Logo CG 46 - Bleu.png")
 # image dimension
 pp <- dim(logo)[2:1] * 20
 # Coordinates of the topleft corner of com bounding box
-xy <- st_bbox(com)[c(1,4)]
-mf_map(com, col = "#D1914D", border = "white")
+xy <- st_bbox(mun)[c(1,4)]
+mf_map(mun, col = "#D1914D", border = "white")
 rasterImage(
   image   = logo,
   xleft   = xy[1],
@@ -512,8 +518,8 @@ rasterImage(
 `mf_shadow()` plots the shadow of a polygon layer.
 
 ```{r shadow}
-mf_shadow(com)
-mf_map(com, add=TRUE)
+mf_shadow(mun)
+mf_map(mun, add = TRUE)
 ```
 
 

@@ -2,21 +2,25 @@
 title: "Geoprocessing"
 ---
 
+In this chapter, we will briefly describe a few geometric operations made available by the `sf` package, on vector data.
+
 ## Spatial selection and join
 
 ### Spatial selection
 
 `st_filter()` is used to perform spatial selections. 
 The `.predicate` argument lets you pick the selection criterion by using one of the "geometric predicate" functions (e.g. `st_intersects()`, `st_within()`, `st_crosses()`...).  
-Here, we'll select the roads that intersect the municipality of Gramat
+Here, we select the roads that intersect the municipality of Gramat. We do not modify their geometry.
 
 ```{r sel_spat_inter}
+#| warning: false
+library(sf)
 mun <- st_read("data/lot.gpkg", layer = "communes", quiet = TRUE)
 roads <- st_read("data/lot.gpkg", layer = "routes", quiet = TRUE)
 gramat <-  mun[mun$NOM_COM == "Gramat", ]
 
 road_gramat <-  st_filter(x = roads, 
-                          y = gramat,
+                          y = gramat, 
                           .predicate = st_intersects)
 # Plot
 library(mapsf)
@@ -33,9 +37,9 @@ Use the `join` argument to select the geometric predicate.
 
 ```{r intersects}
 road_gramat <-  st_join(x = roads,
-                         y = mun[, "INSEE_COM"],
-                         join = st_intersects,
-                         left = FALSE)
+                        y = mun[, "INSEE_COM"],
+                        join = st_intersects,
+                        left = FALSE)
 road_gramat
 ```
 
@@ -71,6 +75,8 @@ mf_map(dep_46, col = NA, border = "red", lwd = 2, add = TRUE)
 
 ### Aggregate polygons using a grouping variable
 
+In this example, we aggregate polygons according to their hierarchical status (simple municipality, subprefecture, prefecture). We can aggregate the geometries as well as their attributes.
+
 ```{r aggreg1}
 # Grouping variable
 i <- mun$STATUT 
@@ -81,6 +87,10 @@ mun_u <- st_sf(
   geometry   = tapply(X = mun            , INDEX = i, FUN = st_union), 
   crs        = st_crs(mun)
 ) 
+
+mun_u
+
+mf_map(mun_u, col = c("wheat", "aquamarine4", "yellow3"))
 ```
 
 
@@ -95,13 +105,13 @@ gramat <- mun[mun$NOM_COM == "Gramat", ]
 
 gramat_b <- st_buffer(x = gramat, dist = 5000)
 
-mf_map(gramat_b, col = "lightblue", lwd=2, border = "red")
+mf_map(gramat_b, col = "lightblue", lwd = 2, border = "red")
 mf_map(gramat, add = TRUE, lwd = 2)
 ```
 
 ### Intersection 
 
-Using `st_intersection()`, we can cut one layer by another. 
+Using `st_intersection()`, we can cut one layer by another. Here, geometries are modified.
 
 ```{r intersect2}
 # create a buffer zone around the centroid of Gramat

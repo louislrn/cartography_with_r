@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Timothée Giraud et Hugues Pecout">
+<meta name="author" content="Timothée Giraud et Louis Laurian">
 <meta name="description" content="Create reproducible maps with R">
 
 <title>Cartography with R</title>
@@ -145,7 +145,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html">**II. Vector Data &amp; Geoprocessing**</a></li><li class="breadcrumb-item"><a href="./1_vector_data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Vector Data</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html"><strong>II. Vector Data and Geoprocessing</strong></a></li><li class="breadcrumb-item"><a href="./1_vector_data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Vector Data</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -201,7 +201,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>II. Vector Data &amp; Geoprocessing</strong></span></a>
+ <span class="menu-text"><strong>II. Vector Data and Geoprocessing</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -291,7 +291,7 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html">**II. Vector Data &amp; Geoprocessing**</a></li><li class="breadcrumb-item"><a href="./1_vector_data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Vector Data</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html"><strong>II. Vector Data and Geoprocessing</strong></a></li><li class="breadcrumb-item"><a href="./1_vector_data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Vector Data</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Vector Data</span></h1>
 </div>
@@ -390,7 +390,7 @@ div.csl-indent {
 <ul>
 <li>in green a simple feature: a single record, or <code>data.frame</code> row, consisting of attributes and geometry</li>
 <li>in blue a single simple feature geometry (an object of class <code>sfg</code>)</li>
-<li>in red a simple feature list-column (an object of class <code>sfc</code>, which is a column in the <code>data.frame</code>) that although geometries are native R objects, they are printed as well-known text.</li>
+<li>in red a simple feature list-column (an object of class <code>sfc</code>, which is a column in the <code>data.frame</code>) that although geometries are native R objects, they are printed as <strong>well-known text</strong>.</li>
 </ul>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -402,7 +402,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>There are two serialisation standards for writing geometry of an object : well-known-text (WKT) and well-known-binary (WKB). When written as well-known text, the localisation of an object is defined by the coordinates of its points, in a counterclockwise direction.</p>
+<p>There are two serialisation standards for writing geometry of an object : well-known-text (WKT) and well-known-binary (WKB). When written as well-known text, the localisation of an object is defined by the coordinates of its points (XY), in a counterclockwise direction.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="img/wkt.png" class="img-fluid figure-img"></p>
@@ -420,11 +420,8 @@ div.csl-indent {
 <p>The <code>st_read()</code> function imports geographic layers in <code>sf</code> format.<br>
 The following lines import the layer of municipalities (<em>communes</em>) of the Lot department provided in the geopackage file <strong>lot.gpkg</strong>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>#&gt; Linking to GEOS 3.14.1, GDAL 3.12.1, PROJ 9.7.1; sf_use_s2() is TRUE</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mun <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/lot.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mun <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/lot.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Reading layer `communes' from data source 
 #&gt;   `C:\Users\Louis\Desktop\cours\cartography_with_r\data\lot.gpkg' 
@@ -437,7 +434,7 @@ The following lines import the layer of municipalities (<em>communes</em>) of th
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] "sf"         "data.frame"</code></pre>
 </div>
@@ -455,7 +452,7 @@ The following lines import the layer of municipalities (<em>communes</em>) of th
 <p>The <a href="https://www.geopackage.org/">geopackage</a> format lets you store multiple layers in a single file.<br>
 The <code>st_layers()</code> function provides an overview of the layers present in a geopackage file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_layers</span>(<span class="st">"data/lot.gpkg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_layers</span>(<span class="st">"data/lot.gpkg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Driver: GPKG 
 #&gt; Available layers:
@@ -475,7 +472,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <h2 data-number="2.5" class="anchored" data-anchor-id="export"><span class="header-section-number">2.5</span> Export</h2>
 <p>The following lines export the <strong>mun</strong> object to the <strong>communes</strong> layer of the <strong>com.gpkg</strong> geopackage in the <strong>data</strong> folder.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(<span class="at">obj =</span> mun, <span class="at">dsn =</span> <span class="st">"data/com.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(<span class="at">obj =</span> mun, <span class="at">dsn =</span> <span class="st">"data/com.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Writing layer `communes' to data source `data/com.gpkg' using driver `GPKG'
 #&gt; Writing 313 features with 12 fields and geometry type Multi Polygon.</code></pre>
@@ -514,8 +511,8 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <h3 data-number="2.6.1" class="anchored" data-anchor-id="overview-of-variables"><span class="header-section-number">2.6.1</span> Overview of variables</h3>
 <p>The <code>sf</code> objects <strong>are</strong> <code>data.frame</code>. We can use the <code>head()</code> or <code>summary()</code> functions.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mun <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/lot.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mun <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/lot.gpkg"</span>, <span class="at">layer =</span> <span class="st">"communes"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 3 features and 12 fields
 #&gt; Geometry type: MULTIPOLYGON
@@ -537,7 +534,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <h3 data-number="2.6.2" class="anchored" data-anchor-id="plot"><span class="header-section-number">2.6.2</span> Plot</h3>
 <p>Data overview with <code>plot()</code>. This function will display geometries for each column of the <code>sf</code> object with colors associated, according to the column type.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>#&gt; Warning: plotting the first 9 out of 12 attributes; use max.plot = 12 to plot
 #&gt; all</code></pre>
@@ -552,7 +549,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 </div>
 <p>Display a single variable:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mun[<span class="st">"POPULATION"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mun[<span class="st">"POPULATION"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -563,7 +560,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 </div>
 <p>Display geometry only:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">st_geometry</span>(mun), <span class="at">col =</span> <span class="st">"ivory4"</span>, <span class="at">border =</span> <span class="st">"ivory"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">st_geometry</span>(mun), <span class="at">col =</span> <span class="st">"ivory4"</span>, <span class="at">border =</span> <span class="st">"ivory"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -572,13 +569,10 @@ The <code>st_layers()</code> function provides an overview of the layers present
 </div>
 </div>
 </div>
-<p>You can also use the <code>mapsf</code> package <span class="citation" data-cites="R-mapsf">(<a href="2000_references.html#ref-R-mapsf" role="doc-biblioref">Giraud 2023</a>)</span> to display <code>sf</code> objects.</p>
+<p>You can also use the <code>mapsf</code> package <span class="citation" data-cites="R-mapsf">(<a href="2000_references.html#ref-R-mapsf" role="doc-biblioref">Giraud 2026</a>)</span> to display <code>sf</code> objects.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mapsf)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>#&gt; Warning: le package 'mapsf' a été compilé avec la version R 4.5.2</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun, <span class="at">col =</span> <span class="st">"ivory4"</span>, <span class="at">border =</span> <span class="st">"ivory"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mapsf)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun, <span class="at">col =</span> <span class="st">"ivory4"</span>, <span class="at">border =</span> <span class="st">"ivory"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -589,9 +583,9 @@ The <code>st_layers()</code> function provides an overview of the layers present
 </div>
 <p>You can remove the geometry column of an sf object. The object becomes then a data frame.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">st_set_geometry</span>(mun, <span class="cn">NULL</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">st_drop_geometry</span>(mun) <span class="co"># same</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">st_set_geometry</span>(mun, <span class="cn">NULL</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">st_drop_geometry</span>(mun) <span class="co"># same</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   INSEE_COM         NOM_COM         STATUT POPULATION     AGR_H    AGR_F
 #&gt; 1     46001           Albas Commune simple        522  4.978581 0.000000
@@ -626,20 +620,20 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <li>How many municipalities are there?</li>
 <li>Which commune has the largest population?</li>
 </ol>
-<p>Hint: Write ?mf_map() to check different arguments of the function</p>
+<p><strong>Hint</strong>: Write <code>?mf_map()</code> to check different arguments of the function</p>
 </div>
 </div>
 </section>
 </section>
 <section id="coordinate-reference-systems-crs" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="coordinate-reference-systems-crs"><span class="header-section-number">2.7</span> Coordinate Reference Systems (CRS)</h2>
-<p>The coordinate reference system allows to give specific coordinates for each place of the earth. For mapping object at planet scale, we use WGS 84 (World Geodetic System 1984), that describes the objects with X/Y coordinates according to their angle from the center of the earth. For example, the top of the Kilimandjaro is located on coordinates -3.067 (latitude), 37.355 (longitude), based respectively on the equator and the Greenwich meridian.</p>
-<p>When we display a sphere to a flat surface, it inevitably includes deformations. Some projections priorize the shapes over the distances, and vice versa. That is why we use local ellipsoids, in order to obtain precise coordinates for a small region. The coordiantes are then expressed in distance to a reference point, still in two directions (north/south and east/west). For the case study of France, we use the Lambert 93 coordinate reference system (EPSG:2154).</p>
+<p>The coordinate reference system allows to give specific coordinates for each place of the earth. For mapping object at planet scale, we use WGS 84 (World Geodetic System 1984, EPSG:4326), that describes the objects with X/Y coordinates according to their angle from the center of the earth. For example, the top of the Kilimanjaro is located on coordinates -3.067 (latitude), 37.355 (longitude), based respectively on the equator and the Greenwich meridian.</p>
+<p>When we display a sphere to a flat surface, it inevitably includes deformations. Some projections prioritize the shapes over the distances, and vice versa. That is why we use local ellipsoids, in order to obtain precise coordinates for a small region. The coordinates are then expressed in distance to a reference point, still in two directions (north/south and east/west). For the case study of France, we use the Lambert 93 coordinate reference system (EPSG:2154).</p>
 <section id="inspect-the-crs-of-an-sf-object" class="level3" data-number="2.7.1">
 <h3 data-number="2.7.1" class="anchored" data-anchor-id="inspect-the-crs-of-an-sf-object"><span class="header-section-number">2.7.1</span> Inspect the CRS of an <code>sf</code> object</h3>
 <p>The <code>st_crs()</code> function lets you inspect the CRS used by an <code>sf</code> object.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_crs</span>(<span class="at">x =</span> mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">st_crs</span>(<span class="at">x =</span> mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Coordinate Reference System:
 #&gt;   User input: RGF93 v1 / Lambert-93 
@@ -691,14 +685,14 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <section id="transform-the-crs-of-an-sf-object" class="level3" data-number="2.7.2">
 <h3 data-number="2.7.2" class="anchored" data-anchor-id="transform-the-crs-of-an-sf-object"><span class="header-section-number">2.7.2</span> Transform the CRS of an <code>sf</code> object</h3>
 <p>The <code>st_transform()</code> function can be used to change the coordinate system of an <code>sf</code> object and reproject it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun, <span class="at">expandBB =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">12</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_graticule</span>(<span class="at">x =</span> mun)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_title</span>(<span class="st">"RGF93 / Lambert-93"</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># CRS change</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>mun_reproj <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(<span class="at">x =</span> mun, <span class="at">crs =</span> <span class="st">"EPSG:3035"</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun_reproj, <span class="at">expandBB =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">12</span>, .<span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_graticule</span>(<span class="at">x =</span> mun_reproj)</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_title</span>(<span class="st">"ETRS89-extended / LAEA Europe"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun, <span class="at">expandBB =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">12</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_graticule</span>(<span class="at">x =</span> mun)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_title</span>(<span class="st">"RGF93 / Lambert-93"</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># CRS change</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>mun_reproj <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(<span class="at">x =</span> mun, <span class="at">crs =</span> <span class="st">"EPSG:3035"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(mun_reproj, <span class="at">expandBB =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">12</span>, .<span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_graticule</span>(<span class="at">x =</span> mun_reproj)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_title</span>(<span class="st">"ETRS89-extended / LAEA Europe"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -730,8 +724,8 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <h3 data-number="2.8.1" class="anchored" data-anchor-id="selection-by-attributes"><span class="header-section-number">2.8.1</span> Selection by attributes</h3>
 <p>As <code>sf</code> objects are <code>data.frames</code>, we can select their rows and columns in the same way as <code>data.frames</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># row selection</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>mun[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># row selection</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>mun[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 2 features and 12 fields
 #&gt; Geometry type: MULTIPOLYGON
@@ -745,7 +739,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 #&gt; 1 9.957527     0 44.917145 34.681799 MULTIPOLYGON (((559262 6371...
 #&gt; 2 4.794521     0  4.794521  9.589041 MULTIPOLYGON (((605540.7 64...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>mun[mun<span class="sc">$</span>NOM_COM <span class="sc">==</span> <span class="st">"Gramat"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>mun[mun<span class="sc">$</span>NOM_COM <span class="sc">==</span> <span class="st">"Gramat"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 1 feature and 12 fields
 #&gt; Geometry type: MULTIPOLYGON
@@ -757,8 +751,8 @@ The <code>st_layers()</code> function provides an overview of the layers present
 #&gt;        IND_F    BTP_H BTP_F    TER_H    TER_F                           geom
 #&gt; 119 107.0862 56.09275     0 260.0664 304.1941 MULTIPOLYGON (((594713.1 64...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># column selection</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>mun[, <span class="st">"POPULATION"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># column selection</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>mun[, <span class="st">"POPULATION"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 313 features and 1 field
 #&gt; Geometry type: MULTIPOLYGON
@@ -778,7 +772,7 @@ The <code>st_layers()</code> function provides an overview of the layers present
 #&gt; 9         642 MULTIPOLYGON (((612729.6 63...
 #&gt; 10        367 MULTIPOLYGON (((581404 6370...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mun[mun<span class="sc">$</span>NOM_COM <span class="sc">==</span> <span class="st">"Gramat"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>mun[mun<span class="sc">$</span>NOM_COM <span class="sc">==</span> <span class="st">"Gramat"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 1 feature and 4 fields
 #&gt; Geometry type: MULTIPOLYGON
@@ -795,31 +789,31 @@ The <code>st_layers()</code> function provides an overview of the layers present
 <p>We can join a <code>data.frame</code> and an <code>sf</code> object using <code>merge()</code> if they share a common identifier.<br>
 Be careful with the order of the arguments, as the object returned will be of the same type as <code>x</code>. It is not possible to make an attribute join using two <code>sf</code> objects.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import additional data </span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="st">"data/com.csv"</span>)</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co"># common identifiers?</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mun_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import additional data </span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>mun_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="st">"data/com.csv"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># common identifiers?</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mun_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] "INSEE_COM" "ACT"       "IND"       "SACT"      "SACT_IND"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;  [1] "INSEE_COM"  "NOM_COM"    "STATUT"     "POPULATION" "AGR_H"     
 #&gt;  [6] "AGR_F"      "IND_H"      "IND_F"      "BTP_H"      "BTP_F"     
 #&gt; [11] "TER_H"      "TER_F"      "geom"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># attribute join </span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>mun_final <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> mun, <span class="co"># the sf object</span></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> mun_df, <span class="co"># the data.frame</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.x =</span> <span class="st">"INSEE_COM"</span>, <span class="co"># identifier in x</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.y =</span> <span class="st">"INSEE_COM"</span>, <span class="co"># identifier in y</span></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">all.x =</span> <span class="cn">TRUE</span> <span class="co"># keep all lines</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="co"># the two objects have been joined</span></span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun_final, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># attribute join </span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>mun_final <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> mun, <span class="co"># the sf object</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> mun_df, <span class="co"># the data.frame</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.x =</span> <span class="st">"INSEE_COM"</span>, <span class="co"># identifier in x</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.y =</span> <span class="st">"INSEE_COM"</span>, <span class="co"># identifier in y</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">all.x =</span> <span class="cn">TRUE</span> <span class="co"># keep all lines</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="co"># the two objects have been joined</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mun_final, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Simple feature collection with 3 features and 16 fields
 #&gt; Geometry type: MULTIPOLYGON
@@ -868,10 +862,10 @@ Be careful with the order of the arguments, as the object returned will be of th
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-R-mapsf" class="csl-entry" role="listitem">
-Giraud, Timothée. 2023. <em><span class="nocase">mapsf: Thematic Cartography</span></em>. <a href="https://CRAN.R-project.org/package=mapsf">https://CRAN.R-project.org/package=mapsf</a>.
+Giraud, Timothée. 2026. <em><span class="nocase">mapsf: Thematic Cartography</span></em>. <a href="https://CRAN.R-project.org/package=mapsf">https://CRAN.R-project.org/package=mapsf</a>.
 </div>
 <div id="ref-R-sf" class="csl-entry" role="listitem">
-Pebesma, Edzer. 2018. <em><span class="nocase">sf: Simple Features for R</span></em>. <a href="https://CRAN.R-project.org/package=sf">https://CRAN.R-project.org/package=sf</a>.
+Pebesma, Edzer. 2018. <span>“<span class="nocase">Simple Features for R: Standardized Support for Spatial Vector Data</span>.”</span> <em><span>The R Journal</span></em> 10 (1): 439–46. <a href="https://doi.org/10.32614/RJ-2018-009">https://doi.org/10.32614/RJ-2018-009</a>.
 </div>
 <div id="ref-wkt_wiki" class="csl-entry" role="listitem">
 Wikipedia. 2026. <span>“<span class="nocase">Well-known text representation of geometry</span> — <span>W</span>ikipedia<span>,</span> the Free Encyclopedia.”</span> <a href="http://en.wikipedia.org/w/index.php?title=Well-known%20text%20representation%20of%20geometry&amp;oldid=1306886176" class="uri">http://en.wikipedia.org/w/index.php?title=Well-known%20text%20representation%20of%20geometry&amp;oldid=1306886176</a>.

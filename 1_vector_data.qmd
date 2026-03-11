@@ -1,7 +1,5 @@
----
-title: "Vector Data"
-cache: false
----
+# Vector Data
+
 ## `sf` package <img src='img/logo_sf.gif' align='right' width='120' />
 
 
@@ -62,12 +60,12 @@ We see:
 * in green a simple feature: a single record, or `data.frame` row, consisting of attributes and geometry
 * in blue a single simple feature geometry (an object of class `sfg`)
 * in red a simple feature list-column (an object of class `sfc`, which is a column in the `data.frame`)
-that although geometries are native R objects, they are printed as well-known text.
+that although geometries are native R objects, they are printed as **well-known text**.
 
 :::{.callout-note}
 #### Well-known text
 
-There are two serialisation standards for writing geometry of an object : well-known-text (WKT) and well-known-binary (WKB). When written as well-known text, the localisation of an object is defined by the coordinates of its points, in a counterclockwise direction.
+There are two serialisation standards for writing geometry of an object : well-known-text (WKT) and well-known-binary (WKB). When written as well-known text, the localisation of an object is defined by the coordinates of its points (XY), in a counterclockwise direction.
 
 ![Source : Well-known text representation of geometry, @wkt_wiki](img/wkt.png)
 
@@ -187,7 +185,7 @@ head(mun_df)
 4. How many municipalities are there?
 5. Which commune has the largest population?
 
-Hint: Write ?mf_map() to check different arguments of the function
+**Hint**: Write `?mf_map()` to check different arguments of the function
 :::
 
 
@@ -195,9 +193,9 @@ Hint: Write ?mf_map() to check different arguments of the function
 
 ## Coordinate Reference Systems (CRS)
 
-The coordinate reference system allows to give specific coordinates for each place of the earth. For mapping object at planet scale, we use WGS 84 (World Geodetic System 1984), that describes the objects with X/Y coordinates according to their angle from the center of the earth. For example, the top of the Kilimandjaro is located on coordinates -3.067 (latitude), 37.355 (longitude), based respectively on the equator and the Greenwich meridian.
+The coordinate reference system allows to give specific coordinates for each place of the earth. For mapping object at planet scale, we use WGS 84 (World Geodetic System 1984, EPSG:4326), that describes the objects with X/Y coordinates according to their angle from the center of the earth. For example, the top of the Kilimanjaro is located on coordinates -3.067 (latitude), 37.355 (longitude), based respectively on the equator and the Greenwich meridian.
 
-When we display a sphere to a flat surface, it inevitably includes deformations. Some projections priorize the shapes over the distances, and vice versa. That is why we use local ellipsoids, in order to obtain precise coordinates for a small region. The coordiantes are then expressed in distance to a reference point, still in two directions (north/south and east/west). For the case study of France, we use the Lambert 93 coordinate reference system (EPSG:2154).
+When we display a sphere to a flat surface, it inevitably includes deformations. Some projections prioritize the shapes over the distances, and vice versa. That is why we use local ellipsoids, in order to obtain precise coordinates for a small region. The coordinates are then expressed in distance to a reference point, still in two directions (north/south and east/west). For the case study of France, we use the Lambert 93 coordinate reference system (EPSG:2154).
 
 
 ### Inspect the CRS of an `sf` object

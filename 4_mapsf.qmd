@@ -120,7 +120,7 @@ mf_title("Population Distribution")
 
 ### Choropleth Map
 
-In choropleth maps, areas are shaded according to the variation of a **quantitative variable (ratio)**. They are used to represent ratios or indices.
+In choropleth maps, areas are shaded according to the variation of a **quantitative variable (ratio or indices)**.
 `mf_map(x, var, type = "choro")` displays choropleth maps . Arguments `nbreaks`, and `breaks` allow to customize the variable classification. 
 
 
@@ -141,10 +141,8 @@ mf_map(
 mf_title("Population Distribution (2018)")
 ```
 
+#### Color palettes 
 
-
-:::{.callout-note}
-### Color palettes
 Color palettes, defined with `pal`, can be created with `mf_get_pal()` or you can use palette names from `hcl.pals()`.
  
 
@@ -163,12 +161,9 @@ mf_title("Vector of colors")
 
 
 ![Builtin R color palettes](img/swatch-plot-1.svg)
-:::
 
+#### Discretisation
 
-
-:::{.callout-note}
-### Classifications {#discretisation}
 Before creating a choropleth map, we must first study the statistical distribution of the variable we wish to map. 
 The `mf_distr()` function is used to visualise distributions. 
 
@@ -177,6 +172,7 @@ The `mf_distr()` function is used to visualise distributions.
 #| fig-height: 5
 mf_distr(mun$pop_density)
 ```
+
 This distribution is very skewed to the left.
 
 `mf_get_breaks()` can be used to classify continuous variables.
@@ -202,8 +198,6 @@ mf_map(
 )
 mf_title("Population Distribution (2018)")
 ```
-:::
-
 
 
 ### Typology Map

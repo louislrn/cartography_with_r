@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Timothée Giraud et Hugues Pecout">
+<meta name="author" content="Timothée Giraud et Louis Laurian">
 <meta name="description" content="Create reproducible maps with R">
 
 <title>Cartography with R</title>
@@ -203,7 +203,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>II. Vector Data &amp; Geoprocessing</strong></span></a>
+ <span class="menu-text"><strong>II. Vector Data and Geoprocessing</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ div.csl-indent {
 <p><img src="img/logo.png" align="right" width="120"></p>
 <section id="presentation" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="presentation"><span class="header-section-number">5.1</span> Presentation</h2>
-<p>The spatial ecosystem of R is rich, dynamic and mature and several packages can be used to import, process and represent spatial data. The <a href="https://CRAN.R-project.org/package=mapsf"><code>mapsf</code></a> package <span class="citation" data-cites="R-mapsf">(<a href="2000_references.html#ref-R-mapsf" role="doc-biblioref">Giraud 2023</a>)</span> is a part of this ecosystem and can be used to create high-quality thematic maps.</p>
+<p>The spatial ecosystem of R is rich, dynamic and mature and several packages can be used to import, process and represent spatial data. The <a href="https://CRAN.R-project.org/package=mapsf"><code>mapsf</code></a> package <span class="citation" data-cites="R-mapsf">(<a href="2000_references.html#ref-R-mapsf" role="doc-biblioref">Giraud 2026</a>)</span> is a part of this ecosystem and can be used to create high-quality thematic maps.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="img/workflow.png" class="img-fluid figure-img"></p>
@@ -328,7 +328,7 @@ div.csl-indent {
 </div>
 <div class="callout-body-container">
 <p>Other packages can be used to create thematic maps.<br>
-The <code>ggplot2</code> package <span class="citation" data-cites="R-ggplot2">(<a href="2000_references.html#ref-R-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span>, in conjunction with the <code>ggspatial</code> package <span class="citation" data-cites="R-ggspatial">(<a href="2000_references.html#ref-R-ggspatial" role="doc-biblioref">Dunnington 2023</a>)</span>, can be used to display spatial objects and create simple thematic maps.<br>
+The <code>ggplot2</code> package <span class="citation" data-cites="R-ggplot2">(<a href="2000_references.html#ref-R-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span>, in conjunction with the <code>ggspatial</code> package <span class="citation" data-cites="R-ggspatial">(<a href="2000_references.html#ref-R-ggspatial" role="doc-biblioref">Dunnington 2025</a>)</span>, can be used to display spatial objects and create simple thematic maps.<br>
 The <code>tmap</code> package <span class="citation" data-cites="R-tmap">(<a href="2000_references.html#ref-R-tmap" role="doc-biblioref">Tennekes 2018</a>)</span> is dedicated to creating thematic maps, and uses a syntax similar to that of <code>ggplot2</code> (sequence of instructions combined with the <code>+</code> sign).<br>
 Documentation and tutorials for using these two packages are readily available on the web.</p>
 </div>
@@ -446,7 +446,7 @@ In addition to the data representation functions, other functions are dedicated 
 </section>
 <section id="choropleth-map" class="level3" data-number="5.2.4">
 <h3 data-number="5.2.4" class="anchored" data-anchor-id="choropleth-map"><span class="header-section-number">5.2.4</span> Choropleth Map</h3>
-<p>In choropleth maps, areas are shaded according to the variation of a <strong>quantitative variable (ratio)</strong>. They are used to represent ratios or indices. <code>mf_map(x, var, type = "choro")</code> displays choropleth maps . Arguments <code>nbreaks</code>, and <code>breaks</code> allow to customize the variable classification.</p>
+<p>In choropleth maps, areas are shaded according to the variation of a <strong>quantitative variable (ratio or indices)</strong>. <code>mf_map(x, var, type = "choro")</code> displays choropleth maps . Arguments <code>nbreaks</code>, and <code>breaks</code> allow to customize the variable classification.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Population density (inhab./km²) using sf::st_area()</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mun<span class="sc">$</span>pop_density <span class="ot">&lt;-</span> <span class="fl">1e6</span> <span class="sc">*</span> mun<span class="sc">$</span>POPULATION <span class="sc">/</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(mun))</span>
@@ -470,16 +470,8 @@ In addition to the data representation functions, other functions are dedicated 
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Color palettes
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<section id="color-palettes" class="level4" data-number="5.2.4.1">
+<h4 data-number="5.2.4.1" class="anchored" data-anchor-id="color-palettes"><span class="header-section-number">5.2.4.1</span> Color palettes</h4>
 <p>Color palettes, defined with <code>pal</code>, can be created with <code>mf_get_pal()</code> or you can use palette names from <code>hcl.pals()</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_map</span>(<span class="at">x =</span> mun, <span class="at">var =</span> <span class="st">"pop_density"</span>, <span class="at">type =</span> <span class="st">"choro"</span>,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">breaks =</span> <span class="st">"quantile"</span>, <span class="at">nbreaks =</span> <span class="dv">4</span>, </span>
@@ -506,18 +498,9 @@ In addition to the data representation functions, other functions are dedicated 
 <figcaption>Builtin R color palettes</figcaption>
 </figure>
 </div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Classifications
-</div>
-</div>
-<div class="callout-body-container callout-body">
+</section>
+<section id="discretisation" class="level4" data-number="5.2.4.2">
+<h4 data-number="5.2.4.2" class="anchored" data-anchor-id="discretisation"><span class="header-section-number">5.2.4.2</span> Discretisation</h4>
 <p>Before creating a choropleth map, we must first study the statistical distribution of the variable we wish to map. The <code>mf_distr()</code> function is used to visualise distributions.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mf_distr</span>(mun<span class="sc">$</span>pop_density)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -561,8 +544,7 @@ In addition to the data representation functions, other functions are dedicated 
 </div>
 </div>
 </div>
-</div>
-</div>
+</section>
 </section>
 <section id="typology-map" class="level3" data-number="5.2.5">
 <h3 data-number="5.2.5" class="anchored" data-anchor-id="typology-map"><span class="header-section-number">5.2.5</span> Typology Map</h3>
@@ -970,16 +952,16 @@ If <code>height</code> is specified, then <code>width</code> is deduced from the
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-R-ggspatial" class="csl-entry" role="listitem">
-Dunnington, Dewey. 2023. <em><span class="nocase">ggspatial: Spatial Data Framework for ggplot2</span></em>. <a href="https://CRAN.R-project.org/package=ggspatial">https://CRAN.R-project.org/package=ggspatial</a>.
+Dunnington, Dewey. 2025. <em><span class="nocase">ggspatial: Spatial Data Framework for ggplot2</span></em>. <a href="https://CRAN.R-project.org/package=ggspatial">https://CRAN.R-project.org/package=ggspatial</a>.
 </div>
 <div id="ref-R-mapsf" class="csl-entry" role="listitem">
-Giraud, Timothée. 2023. <em><span class="nocase">mapsf: Thematic Cartography</span></em>. <a href="https://CRAN.R-project.org/package=mapsf">https://CRAN.R-project.org/package=mapsf</a>.
+Giraud, Timothée. 2026. <em><span class="nocase">mapsf: Thematic Cartography</span></em>. <a href="https://CRAN.R-project.org/package=mapsf">https://CRAN.R-project.org/package=mapsf</a>.
 </div>
 <div id="ref-R-tmap" class="csl-entry" role="listitem">
 Tennekes, Martijn. 2018. <span>“<span class="nocase">tmap</span>: Thematic Maps in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 84 (6): 1–39. <a href="https://doi.org/10.18637/jss.v084.i06">https://doi.org/10.18637/jss.v084.i06</a>.
 </div>
 <div id="ref-R-ggplot2" class="csl-entry" role="listitem">
-Wickham, Hadley. 2016. <em><span class="nocase">ggplot2: Elegant Graphics for Data Analysis</span></em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>.
+Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>.
 </div>
 </div>
 </section>

@@ -20,7 +20,7 @@ You can send your comments and suggestions by [posting an *issue*](https://githu
 
 
 **Context**  
-This document is an extract and a translation of [Cartographie avec R](https://rcarto.github.io/cartographie_avec_r/) [-@cartowithr] and [Géomatique avec R](https://rcarto.github.io/geomatique_avec_r/) [-@geowithr]. It is the basis for a one-day course on geomatics and cartography with R.   
+This document is a basis for a one-day course on geomatics and cartography with R. It is based on an extract and a translation of [Géomatique et cartographie avec R](https://rgeocarto.github.io/) [-@geocartowithr].
 
 
 **See also**

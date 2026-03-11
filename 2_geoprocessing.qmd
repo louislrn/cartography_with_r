@@ -1,6 +1,5 @@
----
-title: "Geoprocessing"
----
+# Geoprocessing
+
 
 In this chapter, we will briefly describe a few geometric operations made available by the `sf` package, on vector data.
 
@@ -75,7 +74,7 @@ mf_map(dep_46, col = NA, border = "red", lwd = 2, add = TRUE)
 
 ### Aggregate polygons using a grouping variable
 
-In this example, we aggregate polygons according to their hierarchical status (simple municipality, subprefecture, prefecture). We can aggregate the geometries as well as their attributes.
+In this example, we aggregate polygons according to their hierarchical status (simple municipality, subprefecture, prefecture). We can aggregate the geometries (union) as well as their attributes (sum of population).
 
 ```{r aggreg1}
 # Grouping variable
@@ -151,7 +150,9 @@ mf_map(grid, col = "grey", border = "white")
 mf_map(mun, col = NA, border = "grey50", add = TRUE)
 ```
 
-
+:::{.callout-note}
+When working with European data or at EU scale, check the `gridmaker` package [@gridmaker] in order to create GISCO compatible and INSPIRE-compliant grids.
+:::
 
 ### Counting points in polygons
 

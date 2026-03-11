@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Timothée Giraud et Hugues Pecout">
+<meta name="author" content="Timothée Giraud et Louis Laurian">
 <meta name="description" content="Create reproducible maps with R">
 
 <title>Cartography with R</title>
@@ -147,7 +147,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html">**II. Vector Data &amp; Geoprocessing**</a></li><li class="breadcrumb-item"><a href="./2_geoprocessing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoprocessing</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html"><strong>II. Vector Data and Geoprocessing</strong></a></li><li class="breadcrumb-item"><a href="./2_geoprocessing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoprocessing</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -203,7 +203,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>II. Vector Data &amp; Geoprocessing</strong></span></a>
+ <span class="menu-text"><strong>II. Vector Data and Geoprocessing</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -286,7 +286,7 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html">**II. Vector Data &amp; Geoprocessing**</a></li><li class="breadcrumb-item"><a href="./2_geoprocessing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoprocessing</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1_vector_data.html"><strong>II. Vector Data and Geoprocessing</strong></a></li><li class="breadcrumb-item"><a href="./2_geoprocessing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoprocessing</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoprocessing</span></h1>
 </div>
@@ -420,7 +420,7 @@ Here, we select the roads that intersect the municipality of Gramat. We do not m
 </section>
 <section id="aggregate-polygons-using-a-grouping-variable" class="level3" data-number="3.2.3">
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="aggregate-polygons-using-a-grouping-variable"><span class="header-section-number">3.2.3</span> Aggregate polygons using a grouping variable</h3>
-<p>In this example, we aggregate polygons according to their hierarchical status (simple municipality, subprefecture, prefecture). We can aggregate the geometries as well as their attributes.</p>
+<p>In this example, we aggregate polygons according to their hierarchical status (simple municipality, subprefecture, prefecture). We can aggregate the geometries (union) as well as their attributes (sum of population).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Grouping variable</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> mun<span class="sc">$</span>STATUT </span>
@@ -546,6 +546,16 @@ Here, we select the roads that intersect the municipality of Gramat. We do not m
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>When working with European data or at EU scale, check the <code>gridmaker</code> package <span class="citation" data-cites="gridmaker">(<a href="2000_references.html#ref-gridmaker" role="doc-biblioref">Kotov 2025</a>)</span> in order to create GISCO compatible and INSPIRE-compliant grids.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="counting-points-in-polygons" class="level3" data-number="3.2.7">
 <h3 data-number="3.2.7" class="anchored" data-anchor-id="counting-points-in-polygons"><span class="header-section-number">3.2.7</span> Counting points in polygons</h3>
@@ -595,7 +605,7 @@ Here, we select the roads that intersect the municipality of Gramat. We do not m
 </section>
 <section id="geometries-simplification" class="level3" data-number="3.2.8">
 <h3 data-number="3.2.8" class="anchored" data-anchor-id="geometries-simplification"><span class="header-section-number">3.2.8</span> Geometries simplification</h3>
-<p><img src="img/logo_rmapshapper.png" align="right" width="150"> The <code>rmapshaper</code> package <span class="citation" data-cites="R-mapshaper">(<a href="2000_references.html#ref-R-mapshaper" role="doc-biblioref">Teucher and Russell 2023</a>)</span> builds on the Mapshaper JavaScript library <span class="citation" data-cites="JS-mapshaper">(<a href="2000_references.html#ref-JS-mapshaper" role="doc-biblioref">Bloch 2013</a>)</span> to offer several topology-friendly methods for simplifying geometries.<br>
+<p><img src="img/logo_rmapshapper.png" align="right" width="150"> The <code>rmapshaper</code> package <span class="citation" data-cites="R-mapshaper">(<a href="2000_references.html#ref-R-mapshaper" role="doc-biblioref">Teucher and Russell 2025</a>)</span> builds on the Mapshaper JavaScript library <span class="citation" data-cites="JS-mapshaper">(<a href="2000_references.html#ref-JS-mapshaper" role="doc-biblioref">Bloch 2013</a>)</span> to offer several topology-friendly methods for simplifying geometries.<br>
 The <code>keep</code> argument is used to indicate the level of simplification. The <code>keep_shapes</code> argument is used to keep all polygons when the simplification level is high.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"rmapshaper"</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>mun_simp1 <span class="ot">&lt;-</span> <span class="fu">ms_simplify</span>(mun, <span class="at">keep =</span> <span class="fl">0.01</span> , <span class="at">keep_shapes =</span> <span class="cn">TRUE</span>)</span>
@@ -639,8 +649,11 @@ The <code>keep</code> argument is used to indicate the level of simplification. 
 <div id="ref-JS-mapshaper" class="csl-entry" role="listitem">
 Bloch, Matthew. 2013. <span>“<span class="nocase">Mapshaper: Tools for editing Shapefile, GeoJSON, TopoJSON and CSV files JavaScript libary</span>.”</span> <a href="https://github.com/mbloch/mapshaper">https://github.com/mbloch/mapshaper</a>.
 </div>
+<div id="ref-gridmaker" class="csl-entry" role="listitem">
+Kotov, Egor. 2025. <em>Gridmaker: Create INSPIRE-Compliant Grids with IDs</em>. <a href="https://github.com/e-kotov/gridmaker">https://github.com/e-kotov/gridmaker</a>.
+</div>
 <div id="ref-R-mapshaper" class="csl-entry" role="listitem">
-Teucher, Andy, and Kenton Russell. 2023. <em>Rmapshaper: Client for ’Mapshaper’ for ’Geospatial’ Operations</em>. <a href="https://CRAN.R-project.org/package=rmapshaper">https://CRAN.R-project.org/package=rmapshaper</a>.
+Teucher, Andy, and Kenton Russell. 2025. <em>Rmapshaper: Client for ’Mapshaper’ for ’Geospatial’ Operations</em>. <a href="https://CRAN.R-project.org/package=rmapshaper">https://CRAN.R-project.org/package=rmapshaper</a>.
 </div>
 </div>
 </section>

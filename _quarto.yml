@@ -13,7 +13,7 @@ format:
     callout-icon: false
     theme: cosmo
     pagetitle: "Cartography with R"
-    author-meta: "Timothée Giraud et Hugues Pecout"
+    author-meta: "Timothée Giraud et Louis Laurian"
     description-meta: "Create reproducible maps with R"
     bibliography: [book.bib]
     lang: en
@@ -28,8 +28,14 @@ book:
       affiliation:
           name: Center for Spatial Analysis and Geovizualization
           url: https://riate.cnrs.fr
-          department: UAR RIATE
-          group: CNRS
+          group: Université Paris Cité, CNRS
+    - name: Louis Laurian
+      orcid: 0009-0002-7275-5536
+      url: https://louislrn.github.io
+      affiliation:
+          name: Center for Spatial Analysis and Geovizualization
+          url: https://riate.cnrs.fr
+          group: Université Paris Cité, CNRS
   date: today
   date-format: long
   search: true
@@ -45,7 +51,7 @@ book:
     - part: "**I. The Spatial Ecosystem**"
       chapters: 
          - 0_spatial_ecosystem.qmd
-    - part: "**II. Vector Data & Geoprocessing**"
+    - part: "**II. Vector Data and Geoprocessing**"
       chapters: 
          - 1_vector_data.qmd
          - 2_geoprocessing.qmd
